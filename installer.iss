@@ -2,7 +2,7 @@
 ; Produces a modern, professional, per-user Windows Setup Wizard
 
 #ifndef AppVersion
-#define AppVersion "1.3.13"
+#define AppVersion "1.3.14"
 #endif
 
 #ifndef OutputBaseFilename

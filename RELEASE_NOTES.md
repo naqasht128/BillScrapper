@@ -1,1 +1,1 @@
-• Fix blurry fonts on Windows 11 high-DPI displays and scale initial window size
+• Scale About dialog for high-DPI displays

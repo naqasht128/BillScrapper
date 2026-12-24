@@ -1755,7 +1755,7 @@ LOG_BG = "#1e1e1e"             # Same as IDE code editor canvas
 LOG_FG = "#d4d4d4"             # Clean readable terminal text
 
 # Version & Secure License/Update server endpoint (keeps GitHub repo 100% private)
-APP_VERSION = "1.3.13"
+APP_VERSION = "1.3.14"
 UPDATE_API_URL = f"{LICENSE_API_URL}/api/updates/latest"
 
 
@@ -3018,7 +3018,8 @@ class AboutDialog(tk.Toplevel):
         except Exception:
             pass
 
-        w, h = 460, 440
+        scale = max(1.0, self.winfo_fpixels("1i") / 96.0)
+        w, h = int(460 * scale), int(440 * scale)
         px = parent.winfo_rootx() + (parent.winfo_width() // 2) - (w // 2)
         py = parent.winfo_rooty() + (parent.winfo_height() // 2) - (h // 2)
         self.geometry(f"{w}x{h}+{max(0, px)}+{max(0, py)}")

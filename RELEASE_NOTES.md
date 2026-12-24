@@ -1,1 +1,1 @@
-• Scale About dialog for high-DPI displays
+• Live save every AC No fetched into Excel

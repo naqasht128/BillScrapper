@@ -3220,8 +3220,9 @@ class BillScraperApp(tk.Tk):
         self.title("Bill Scrapper")
         self.configure(bg=BG_DARK)
         self.resizable(True, True)
-        self.geometry("640x630")
-        self.minsize(580, 540)
+        scale = max(1.0, self.winfo_fpixels("1i") / 96.0)
+        self.geometry(f"{int(640 * scale)}x{int(590 * scale)}")
+        self.minsize(int(580 * scale), int(540 * scale))
 
         self._icon_img = None
         try:
@@ -3991,7 +3992,23 @@ class BillScraperApp(tk.Tk):
         self.after(100, self.drain_events)
 
 
+def _enable_windows_dpi_awareness():
+    """Enable DPI awareness on Windows so Tkinter fonts render sharply on scaled displays."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)
+    except Exception:
+        try:
+            import ctypes
+            ctypes.windll.user32.SetProcessDPIAware()
+        except Exception:
+            pass
+
+
 def start_app():
+    _enable_windows_dpi_awareness()
     app = BillScraperApp()
     try:
         if getattr(app, "active_license", None) and app.winfo_exists():
